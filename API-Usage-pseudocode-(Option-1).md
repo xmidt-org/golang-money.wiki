@@ -6,6 +6,7 @@
 
 #this would allow users to implement it however they want. 
 #They could implement it so span reports are written to http.Headers, loggers, etc.
+#This also allows us to provide easy out-of-the-box solutions
 
 spanFactory = money.NewSpanFactory(UserDefinedReporter())
 
