@@ -1,5 +1,9 @@
 ```
-#provide an interface with the method Report(report string)
+# Provide an interface with methods
+# - Report(data string)
+# - ReportHeader(data string) 
+#  We cannot merge these different methods because we do not want duplicate log entries among the different systems, do we?
+
 #this would allow users to implement it however they want. 
 #They could implement it so span reports are written to http.Headers, loggers, etc.
 
@@ -25,4 +29,7 @@ end(SpanResults)
 #Use case 2
 outgoingRequest.Header.Add("X-Money-Trace", money.EncodeContext(span.ChildMoneyTraceTxt()))
 
+#Use case 3
+for all X-MoneyTrace headers in outgoingRequestResponse.Header:
+  spanFactory.ReportHeader(header) 
 ```
