@@ -1,12 +1,13 @@
 ```
-# Provide an interface with methods
+# Provide a "Report" interface with methods
 # - Report(data string)
 # - ReportHeader(data string) 
 #  We cannot merge these different methods because we do not want duplicate log entries among the different systems, do we?
 
-#this would allow users to implement it however they want. 
+#This is a way to know where to delegate all the work of reporting on the spans
+#Additionally, it allows users to implement it however they want. 
 #They could implement it so span reports are written to http.Headers, loggers, etc.
-#This also allows us to provide easy out-of-the-box solutions
+#It's compatible for us to even provide easy out-of-the-box solutions.
 
 spanFactory = money.NewSpanFactory(UserDefinedReporter())
 
