@@ -6,21 +6,22 @@
 
 #This is a way to know where to delegate all the work of reporting on the spans
 #Additionally, it allows users to implement it however they want. 
-#They could implement it so span reports are written to http.Headers, loggers, etc.
-#It's compatible for us to even provide easy out-of-the-box solutions.
+#They could implement it so span reports are written back to http.Headers, loggers, etc.
+#It's possible for us to even provide common out-of-the-box solutions.
 
 spanFactory = money.NewSpanFactory(UserDefinedReporter())
 
-var parentTraceCtx
+var moneyTraceCtx
 
 #Case 1: First span in this system
 rawMoneyTraceCtx = incomingRequest.Header.Get("X-Money-Trace")
-parentTraceCtx = money.DecodeTraceContext(rawMoneyTraceCtx) #Use case 2
+moneyTraceCtx = money.DecodeTraceContext(rawMoneyTraceCtx) #Use case 2
 
 #Case 2: Child of an existing span
-parentTraceCtx = existingSpan.ChildMoneyTraceContext()
+moneyTraceCtx = existingSpan.ChildMoneyTraceContext() 
+#moneyTraceCtx has a new SID and the PID = existingSpan.SID()
 
-span = spanFactory.NewSpan(parentTraceCtx)
+span = spanFactory.NewSpan(moneyTraceCtx)
 end = span.Start()
 anyProcessToMonitor()  #Use case 1
 end(SpanResults)
